@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>广州睿创新厂 · 数字孪生旗舰展示</title>
+<title>广州睿创 · 数字化旗舰展示中心</title>
 <style>
   :root{--bg:#0b1116;--card:#141d26;--border:rgba(226,232,240,.14);--text:#eef2f7;--muted:#9aa7b8;--gold:#dfc596}
   *{box-sizing:border-box}
   body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(circle at top,#1a2634 0%,var(--bg) 58%);color:var(--text);min-height:100vh}
-  .wrap{max-width:1320px;margin:0 auto;padding:34px 24px 56px}
+  .wrap{max-width:1360px;margin:0 auto;padding:34px 24px 56px}
   header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
   h1{margin:0 0 8px;font-size:28px;letter-spacing:.4px}
-  header p{margin:0;color:var(--muted);font-size:14px}
+  header p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
   .pills{display:flex;flex-wrap:wrap;gap:8px}
   .pill{font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:#cbd5e1}
   .pill.gold{color:var(--gold);border-color:rgba(223,197,150,.45);background:rgba(223,197,150,.12)}
@@ -19,28 +19,34 @@
   .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
   .card:hover{transform:translateY(-4px);border-color:rgba(223,197,150,.7);box-shadow:0 20px 44px rgba(0,0,0,.45)}
   .thumb{position:relative;aspect-ratio:16/10;background:#0a0f14;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(10,14,20,.82);color:var(--gold);border:1px solid rgba(223,197,150,.45)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .card:hover .thumb img{transform:scale(1.03)}
+  .tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(10,14,20,.84);color:var(--gold);border:1px solid rgba(223,197,150,.45)}
   .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
   .body h2{margin:0 0 8px;font-size:20px}
   .body p{margin:0 0 12px;color:#cbd5e1;font-size:13.5px;line-height:1.6}
   .body ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.75}
-  .cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(223,197,150,.14);color:var(--gold);border:1px solid rgba(223,197,150,.4)}
+  .cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(223,197,150,.14);color:var(--gold);border:1px solid rgba(223,197,150,.4);transition:background .18s,color .18s}
   .card:hover .cta{background:var(--gold);color:#11161d}
   footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  @media (max-width:520px){
+    .wrap{padding:22px 16px 40px}
+    h1{font-size:22px}
+    .grid{grid-template-columns:1fr;gap:16px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1><svg viewBox="0 0 100 68" aria-label="睿创" style="width:30px;height:20px;fill:#dfc596;vertical-align:-3px;margin-right:6px"><polygon points="50,0 100,0 100,2.9 50,2.9"/><polygon points="0,10.2 100,10.2 100,13.7 0,13.7"/><polygon points="0,20.6 48.2,20.6 48.2,24.8 0,24.8"/><polygon points="51.8,20.6 100,20.6 100,24.8 51.8,24.8"/><polygon points="0,32.8 39,32.8 50,29.3 61.4,32.8 100,32.8 100,37.1 61.4,37.1 50,33.7 39,37.1 0,37.1"/><polygon points="0,43.3 100,43.3 100,48.6 3.1,48.6 3.1,62.3 96.9,62.3 96.9,58.1 5.6,58.1 5.6,53 100,53 100,68 0,68"/></svg>广州睿创新厂 · 数字孪生旗舰展示</h1>
-      <p>打开即看：全楼层 3D 漫游、12 处 360° 实景、18 张高清建筑图。无需联网，无需安装。</p>
+      <h1><svg viewBox="0 0 100 68" aria-label="睿创" style="width:30px;height:20px;fill:#dfc596;vertical-align:-3px;margin-right:6px"><polygon points="50,0 100,0 100,2.9 50,2.9"/><polygon points="0,10.2 100,10.2 100,13.7 0,13.7"/><polygon points="0,20.6 48.2,20.6 48.2,24.8 0,24.8"/><polygon points="51.8,20.6 100,20.6 100,24.8 51.8,24.8"/><polygon points="0,32.8 39,32.8 50,29.3 61.4,32.8 100,32.8 100,37.1 61.4,37.1 50,33.7 39,37.1 0,37.1"/><polygon points="0,43.3 100,43.3 100,48.6 3.1,48.6 3.1,62.3 96.9,62.3 96.9,58.1 5.6,58.1 5.6,53 100,53 100,68 0,68"/></svg>广州睿创 · 数字化旗舰展示中心</h1>
+      <p>打开即看：新厂 3D 漫游与建筑实景、RCWRAP 3D 车身改色涂装工坊、10 张 4K 风格视觉大片。电脑与手机端均可直接流畅体验。</p>
     </div>
     <div class="pills">
       <span class="pill gold">真实光影 · 电影级画质</span>
-      <span class="pill">高清材质 (9.7 MB)</span>
-      <span class="pill">12 处 360° 实景 (5.1 MB)</span>
+      <span class="pill">新厂数字孪生 · 18 张建筑图</span>
+      <span class="pill">RCWRAP 3D 改色 · 10 张 4K 大片</span>
     </div>
   </header>
 
@@ -48,7 +54,7 @@
     <a class="card" href="%E7%9D%BF%E5%88%9B%E6%96%B0%E5%8E%82_%E7%85%A7%E7%89%87%E7%BA%A7%E6%97%97%E8%88%B0%E6%BC%AB%E6%B8%B8.html">
       <div class="thumb">
         <img src="solida_renders/02_solida_blockbusters/S06_外部夜景SOLIDA升级版_无假楼梯含6F_Logo花园.png" alt="全楼层 3D 漫游" />
-        <span class="tag">主入口</span>
+        <span class="tag">新厂主入口</span>
       </div>
       <div class="body">
         <h2>全楼层 3D 漫游 + 360° 实景</h2>
@@ -58,17 +64,17 @@
           <li>顶部可切换「电影画质 / 流畅画质」与第一/第三人称视角</li>
           <li>实景支持拖拽环视、放大细节，并一键回到对应 3D 位置</li>
         </ul>
-        <div class="cta"><span>进入 3D 漫游</span><span>→</span></div>
+        <div class="cta"><span>进入新厂 3D 漫游</span><span>→</span></div>
       </div>
     </a>
 
     <a class="card" href="solida_renders/index.html">
       <div class="thumb">
         <img src="solida_renders/02_solida_blockbusters/S18_六层SOLIDA乐高模块化全厂透视剖面图_总览.png" alt="18 张高清建筑图集" />
-        <span class="tag">18 张高清图</span>
+        <span class="tag">18 张高清建筑图</span>
       </div>
       <div class="body">
-        <h2>建筑图集</h2>
+        <h2>新厂建筑图集</h2>
         <p>涵盖外立面、立体库、涂布大厅、智慧中控室与空中花园等核心场景，支持单张高清下载。</p>
         <ul>
           <li>基于新厂真实规划绘制，适合会议大屏投屏与汇报配图</li>
@@ -93,11 +99,45 @@
         <div class="cta"><span>打开轻量速览版</span><span>→</span></div>
       </div>
     </a>
+
+    <a class="card" href="wrap-studio/index.html">
+      <div class="thumb">
+        <img src="wrap-studio/cover.jpg" alt="RCWRAP 3D 车身改色与涂装工坊" />
+        <span class="tag">3D 改色工坊 · 手机/电脑丝滑体验</span>
+      </div>
+      <div class="body">
+        <h2>RCWRAP 3D 车身改色与涂装工坊</h2>
+        <p>内置 540 款睿创色卡与 11 套带涂装高定方案，支持一键换色换拉花、360° 环视、2D 定制与高清出图。</p>
+        <ul>
+          <li>支持 BMW M4 与 Huracán GT3 双车型秒切，融入官方 RC 标与 RCWRAP 英文标</li>
+          <li>一键切换 11 套赛道 / 国潮 / 黑金 / 赛博带图案涂装，支持一键「巡展」演示</li>
+          <li>针对手机端与微信优化打开速度与手势操作，支持长按保存 2K 海报与 4 视图</li>
+        </ul>
+        <div class="cta"><span>进入 3D 改色涂装工坊</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="wrap-gallery/index.html">
+      <div class="thumb">
+        <img src="wrap-gallery/cover.jpg" alt="RCWRAP 4K 高定涂装大片图集" />
+        <span class="tag">10 张 4K 风格大片 · 3840×2160</span>
+      </div>
+      <div class="body">
+        <h2>RCWRAP 4K 高定涂装大片图集</h2>
+        <p>精选 10 种风格迥异的 4K 实机渲染大片，涵盖官方厂涂、雨夜黑金、东方朱砂、勒芒海湾、赛博与极光等系列。</p>
+        <ul>
+          <li>全系 3840×2160 真 4K 超清画质，突出官方 RC 飞鸟标与 RCWRAP 品牌标识</li>
+          <li>支持按车型与风格筛选、全屏缩放浏览与一键下载 4K 原图用于汇报展示</li>
+          <li>每张大片均支持「3D 展厅看同款」，一键直达同款涂装的 3D 互动实景</li>
+        </ul>
+        <div class="cta"><span>浏览全部 10 张 4K 大片</span><span>→</span></div>
+      </div>
+    </a>
   </section>
 
   <footer>
-    <span>广州睿创新厂 · 数字孪生展示（模拟运行态）</span>
-    <span>建议使用 Chrome 或 Edge 浏览器打开</span>
+    <span>广州睿创 · 新厂数字孪生与 RCWRAP 3D 改色视觉展示中心</span>
+    <span>支持电脑端 Chrome / Edge 及手机微信直接打开</span>
   </footer>
 </div>
 </body>

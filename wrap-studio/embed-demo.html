@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RCWRAP 官网独立站内嵌 3D 选色卖货演示</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #0b0e14;
+        color: #f1f5f9;
+        font-family: system-ui, -apple-system, 'PingFang SC', sans-serif;
+      }
+      .site-nav {
+        height: 58px;
+        padding: 0 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #0f1420;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .site-nav strong { letter-spacing: 0.12em; font-size: 15px; }
+      .site-nav span { font-size: 12px; color: #94a3b8; }
+      .pdp-wrap {
+        max-width: 1400px;
+        margin: 22px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 20px;
+      }
+      .studio-frame {
+        width: 100%;
+        height: 680px;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #090c12;
+      }
+      .studio-frame iframe { width: 100%; height: 100%; border: 0; }
+      .buy-card {
+        background: #121826;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 18px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        height: fit-content;
+      }
+      .sku-row { display: flex; align-items: center; gap: 12px; }
+      .sku-dot { width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.35); background: #da1820; }
+      .price { font-size: 26px; font-weight: 800; color: #fff; }
+      .price small { font-size: 12px; color: #94a3b8; font-weight: 400; margin-left: 6px; }
+      .buy-btn {
+        height: 44px; border: 0; border-radius: 12px;
+        background: linear-gradient(135deg, #0ea5e9, #6366f1);
+        color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+      }
+      .sample-btn {
+        height: 40px; border: 1px solid rgba(56,189,248,0.4); border-radius: 12px;
+        background: rgba(56,189,248,0.12); color: #bae6fd; font-weight: 600; font-size: 13px; cursor: pointer;
+      }
+      .log-box {
+        font-size: 11px; color: #94a3b8; background: rgba(255,255,255,0.04);
+        border-radius: 10px; padding: 10px; line-height: 1.6; overflow-wrap: anywhere;
+      }
+      @media (max-width: 960px) {
+        .pdp-wrap { grid-template-columns: 1fr; }
+        .studio-frame { height: 560px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <strong>RCWRAP.COM · 独立站商品页内嵌演示</strong>
+      <span>一行 &lt;iframe src="./?embed=1&amp;color=TPU-0002&amp;car=bmw-m4-g82"&gt; 直接挂靠卖货</span>
+    </header>
+    <main class="pdp-wrap">
+      <div class="studio-frame">
+        <iframe src="./?embed=1&color=TPU-0002&car=bmw-m4-g82" allow="clipboard-write"></iframe>
+      </div>
+      <aside class="buy-card">
+        <div style="font-size:12px;color:#38bdf8;font-weight:700;">LIVE SYNC · 与左侧 3D 实时联动</div>
+        <div class="sku-row">
+          <span id="skuDot" class="sku-dot"></span>
+          <div>
+            <div id="skuName" style="font-size:16px;font-weight:700;">法拉利赛车红</div>
+            <div id="skuCode" style="font-size:12px;color:#94a3b8;">TPU-0002 · gloss</div>
+          </div>
+        </div>
+        <div class="price">$1,899 <small>1.52m × 15m 整车卷 · 8.5 mil TPU</small></div>
+        <button class="buy-btn" onclick="alert('模拟独立站加购：' + document.getElementById('skuCode').textContent)">加入购物车 · 立即订购同款</button>
+        <button class="sample-btn" onclick="alert('模拟申请免费寄送实膜小样：' + document.getElementById('skuName').textContent)">申请免费寄送实膜色卡小样</button>
+        <div class="log-box" id="eventLog">
+          在左侧 3D 展厅切换任意色号，此处独立站商品卡片将通过 <code>postMessage</code> 实时同步 SKU、色号与下单链接。
+        </div>
+      </aside>
+    </main>
+    <script>
+      window.addEventListener('message', (e) => {
+        if (!e.data || e.data.source !== 'open-wrap-studio') return;
+        const p = e.data.payload || {};
+        if (e.data.type === 'wrapkit:color-change' && p.part === 'body') {
+          document.getElementById('skuDot').style.background = p.hex || '#da1820';
+          document.getElementById('skuName').textContent = p.colorName || '自定义配色';
+          document.getElementById('skuCode').textContent = (p.colorCode || p.hex) + ' · ' + (p.finish || '');
+          document.getElementById('eventLog').textContent = '已收到 3D 展厅联动事件: ' + JSON.stringify(p);
+        } else if (e.data.type === 'wrapkit:vehicle-wish') {
+          document.getElementById('eventLog').textContent = '收到客户车型许愿线索: ' + JSON.stringify(p);
+        }
+      });
+    </script>
+  </body>
+</html>
