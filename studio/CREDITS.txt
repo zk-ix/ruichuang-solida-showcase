@@ -1,0 +1,168 @@
+RCWRAP · 3D 车模和环境 / Credits and modifications
+网页适配、车膜分区与展示优化由 RCWRAP 完成。下列作品保留第三方作者署名和原许可。
+本页为独立的车膜视觉演示。各品牌及标志归原权利人所有，车型名称仅用于识别，展示不代表汽车厂商授权、认可或合作。
+屏幕模拟效果供参考，颜色请以实物膜样为准。模型以 .glb.bin 压缩格式分发。
+
+Lamborghini Huracán STO    models/huracan-sto.glb
+“Lamborghini Huracan STO 2020” by Raakesh.Madan (https://sketchfab.com/Raakesh.Madan_Lamboguy)
+https://sketchfab.com/3d-models/lamborghini-huracan-sto-2020-1d10481ff96246d4b67242bddd394d43
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-155/1d10481ff96246d4b67242bddd394d43.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained.
+前舱盖、前翼子板连成一片。保留碳纤维百叶和尾部蜂窝网，车膜止于机盖和进气口边缘。
+STO 是公路版。此前展示的 SDC 特别版和 GT3 赛车均未纳入。
+
+BMW M4 CSL    models/bmw-m4-csl.glb
+“BMW m4 CSL 2023” by Black Snow (https://sketchfab.com/BlackSnow02)
+https://sketchfab.com/3d-models/bmw-m4-csl-2023-26d05968e63b4fc28205cbb9abb0ea41
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  GitHub  https://github.com/AshishB2000/bmw-m4-csl-configurator/blob/main/ATTRIBUTION.md
+原模  https://raw.githubusercontent.com/AshishB2000/bmw-m4-csl-configurator/main/public/models/car.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained. Corrected winding, normals and ambient occlusion on the brake discs.
+保留双肾格栅、细红线和碳纤维车顶。黄色日行灯只在朝外的导光面亮起。
+原模由 GitHub 项目转存，模型采用独立署名许可。
+
+Porsche 911 GT3    models/porsche-911-gt3.glb
+“Porsche 911 GT3” by ChevroletSS (https://sketchfab.com/ChevroletSS)
+https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-046/78d5c47ab2554c2592b7e499179a0792.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained.
+前灯分开处理投射透镜、灯碗与导光环。进气网随原来的表面转动，远看减弱网眼。
+原作名为 Porsche 911 GT3。按 991 宽体外观选取同代 GT3 RS 规格作比例参照，具体配置未获厂商确认。
+
+Porsche Taycan    models/porsche-taycan.glb
+“2020 Porsche Taycan” by martin002 (https://sketchfab.com/martin002)
+https://sketchfab.com/3d-models/2020-porsche-taycan-875072396ef541e3b106152e6dea6978
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-014/875072396ef541e3b106152e6dea6978.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained. Corrected winding, normals and ambient occlusion on the inverted brake components.
+校正部分车门的表面朝向。将玻璃和尾灯独立分区，让高光从前门延续到后翼子板。
+与 2020 年款的技术资料对照。
+
+Lamborghini Urus    models/lamborghini-urus.glb
+“Lamborghini Urus 2018” by Kai Xiang (https://sketchfab.com/kirikom9000)
+https://sketchfab.com/3d-models/lamborghini-urus-2018-32964087f5d24c3e90482724ddfc2fef
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-022/32964087f5d24c3e90482724ddfc2fef.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained.
+车身色止于黑色轮眉、格栅和侧裙。保留头灯中的橙色反光片，避免整组同时发白。
+轴距差是本组中最大的。保留原比例，未单独拉伸车门和轮拱。
+
+Ferrari 458 Spider    models/ferrari-458-spider.glb
+“Ferrari 458 Italia” by vicent091036 (https://sketchfab.com/vicent091036)
+https://sketchfab.com/3d-models/ferrari-458-italia-57bf6cc56931426e87494f554df1dab6
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  GitHub  https://github.com/mrdoob/three.js/blob/r185/examples/webgl_materials_car.html
+原模  https://raw.githubusercontent.com/mrdoob/three.js/r185/examples/models/gltf/ferrari.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained.
+修正重叠表面导致的银色车身发黑。开放式座舱、玻璃、轮毂、车身分别处理。
+原作标题是 Ferrari 458 Italia，取自 three.js 敞篷示例。车库按外观标作 458 Spider。原作品页已失效，见上方 three.js 示例及素材许可记录 https://github.com/mrdoob/three.js/issues/23089
+
+Tesla Model 3 Highland    models/tesla-model-3-highland.glb
+“2024 Tesla Model 3” by RBLXSupercars (https://sketchfab.com/RBLXSupercars)
+https://sketchfab.com/3d-models/2024-tesla-model-3-fd22be415215453693d67e33aa7812d0
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+上传者  brandonleong28 (https://sketchfab.com/3d-models/tesla-model-3-2024-36c52f3f89f6439c90310f14e8ff33f2)
+转存  GitHub  https://github.com/erictfree/Carbon-Footprint-AI-Visualizer/tree/af4bef33ca371b24c1f043486f09a13571f4919b/models/tesla-model-3-2024
+原模  https://raw.githubusercontent.com/erictfree/Carbon-Footprint-AI-Visualizer/af4bef33ca371b24c1f043486f09a13571f4919b/models/tesla-model-3-2024/source/2024_tesla_model_3.glb
+RCWRAP / Changes  Original triangles retained. Realigned and uniformly scaled to 4.72 m, partitioned material islands, adjusted PBR surface parameters. Quantized with Meshoptimizer, textures converted to WebP. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained.
+原作页面已失效，存档 GLB 内含原作者及 CC BY 4.0 许可。沿用上一版的公开网格，重新校准四轮接地、轮毂高光、后展牌和车侧环境反射。
+原作者 RBLXSupercars 的旧链接返回 404，保留原作者、上传者 brandonleong28 及 GitHub 转存记录。
+
+Tesla Model X    models/tesla-model-x.glb
+“Tesla Model X” by David_Holiday (https://sketchfab.com/David_Holiday)
+https://sketchfab.com/3d-models/tesla-model-x-5c08f723bfc94a98b7d7918e3e4ff1dc
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-011/5c08f723bfc94a98b7d7918e3e4ff1dc.glb
+RCWRAP / Changes  RCWRAP. Original geometry, reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. RCWRAP mobile edition. Meshopt compression, material-preserving detail reduction and per-vertex occlusion. Paint shell retained. Corrected winding, normals and ambient occlusion on the mirrored wheel assemblies.
+从一套材质中拆出玻璃、车辆灯组、轮胎和钣金。按相邻车门的实际间距处理缝隙阴影。
+外观参照 2015 至 2020 年款。原模车长约 5,036 毫米，参照手册列出的车长为 5,052 毫米。
+
+Chevrolet Corvette C8 Stingray    models/corvette-c8.glb
+“Chevrolet Corvette C8 Stingray” by Hyap (https://sketchfab.com/source5525)
+https://sketchfab.com/3d-models/chevrolet-corvette-c8-stingray-1f805cf2bf1544248c2cdebe16e6a913
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-125/1f805cf2bf1544248c2cdebe16e6a913.glb
+RCWRAP / Changes  RCWRAP adaptation of the credited mesh. Reorganized paint regions and materials. Normalized transforms, mesh and texture optimization. New approximate interior built for exterior views.
+依据原始图集分离后视镜、车灯和车漆，保留灯具发光纹理。补做适合从车外观察的简化座椅、方向盘、车内镜和仪表台。发动机舱玻璃下为暗衬。座舱参考 https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/about/new-roads-issue-12/teasers/02-pdfs/CHEVY_OWNER_NR15_CORVETTE_interactive_rev102020.pdf#page=17
+尺寸参照  Corvette C8 Stingray 技术数据  https://media.chevrolet.com/content/dam/Media/documents/INTL/chevrolet/2020/vehicles/next-gen-corvette/Tech%20Data_Corvette%20Stingray.pdf#page=2
+
+Mercedes-AMG GT    models/mercedes-amg-gt.glb
+“Mercedes Benz AMG GT” by Yan Carvalho (https://sketchfab.com/carvalhoyan)
+https://sketchfab.com/3d-models/mercedes-benz-amg-gt-661dcab94455463784651a3ebc63cfb9
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-136/661dcab94455463784651a3ebc63cfb9.glb
+RCWRAP / Changes  RCWRAP adaptation of the credited mesh. Reorganized paint regions and materials. Normalized transforms, mesh and texture optimization.
+移除原底板并回正前轮，轮毂、刹车盘和卡钳单独分区，保留原内饰。
+尺寸参照  2017 Mercedes-AMG GT 车辆规格  https://media.mbusa.com/download-media/48146#page=2
+
+Land Rover Defender 110    models/defender-110.glb
+“Land Rover Defender 110” by meeww (https://sketchfab.com/meeww)
+https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+转存  Objaverse  https://huggingface.co/datasets/allenai/objaverse
+原模  https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-016/5773ec04488b46148816b5f7a9f3f44f.glb
+RCWRAP / Changes  RCWRAP adaptation of the credited mesh. Reorganized paint regions and materials. Normalized transforms, mesh and texture optimization.
+保留车顶架和背挂备胎，在原五条轮胎上增加胎块，车顶和机盖可单独换色。移除远处孤立网格。原模型没有单独卡钳。
+尺寸参照  Land Rover Defender 110 经典款规格  https://www.landrover.co.uk/content/dam/lrdx/pdfs/uk/brochures/misc/Defender_main_brochure_tcm295-140413%20%281%29.pdf#page=33
+
+环境图像  ·  Poly Haven   CC0
+https://polyhaven.com/license
+environments/asphalt_02.webp   https://polyhaven.com/a/asphalt_02
+environments/autumn_road.webp   https://polyhaven.com/a/autumn_road
+environments/blouberg_sunrise_2.webp   https://polyhaven.com/a/blouberg_sunrise_2
+environments/modern_buildings_2.webp   https://polyhaven.com/a/modern_buildings_2
+environments/parking_garage.webp   https://polyhaven.com/a/parking_garage
+environments/quarry_01.webp   https://polyhaven.com/a/quarry_01
+environments/rooftop_day.webp   https://polyhaven.com/a/rooftop_day   Greg Zaal / Poly Haven
+environments/schadowplatz.webp   https://polyhaven.com/a/schadowplatz   Greg Zaal / Poly Haven
+environments/shanghai_bund.webp   https://polyhaven.com/a/shanghai_bund
+environments/venice_sunrise.webp   https://polyhaven.com/a/venice_sunrise
+
+两幅新增环境与场景缩略图由上述 HDRI 转换。两辆分区演示车沿用原许可和署名，程序按索引分组修改局部材质，未改变原模型文件。
+精选样片按现有品牌图册做视觉拟合，屏幕效果受设备和光照影响，不作实物色准或交付依据。
+
+其余网站图像、品牌、膜色资料沿用工程现有来源，以上模型许可不涵盖这些内容。
+
+RCWRAP 14 / HDR and surface references, Poly Haven CC0. Reprojected and encoded for WebGL.
+https://polyhaven.com/a/stadium_exterior
+https://polyhaven.com/a/empty_workshop
+https://polyhaven.com/a/learner_park
+https://polyhaven.com/a/modern_buildings
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/concrete_wall_007
+PMREMGenerator and WebGLRenderer from three.js (MIT).
+
+RCWRAP 15 / Poly Haven · CC0 · HDR lighting studies and scenery
+Studio Small 08 · Sergej Majboroda · https://polyhaven.com/a/studio_small_08
+Rooftop Night · Greg Zaal · https://polyhaven.com/a/rooftop_night
+Modern Buildings Night · Greg Zaal · https://polyhaven.com/a/modern_buildings_night
+Zwartkops Straight Sunset · Dimitrios Savva, Jarod Guest · https://polyhaven.com/a/zwartkops_straight_sunset
+Rural Asphalt Road · Alexander Scholten · https://polyhaven.com/a/rural_asphalt_road
+Rendered previews and log radiance maps. Studio Small 08 converted to grayscale for the white-light comparison.
+Neutral tone mapping via three.js (MIT), based on the Khronos PBR Neutral operator.
+Compact 360° panoramas use a latitude remap with a 2048 x 640 low-bandwidth variant.
+Standard builds retain the original 2:1 log panoramas. The compact archive uses the same landscapes and model data.
+Offline transport prepared with Google Zopfli (Apache-2.0) via @gfx/zopfli, https://github.com/google/zopfli
+Vehicle views in the scene picker and demonstration media use the model credits above.
+
+RC Studio 18 / Poly Haven · CC0 · Scenic locations
+Goegap Road · Greg Zaal, James Ray Cock · https://polyhaven.com/a/goegap_road
+Lago d'Isola · Andreas Mischok · https://polyhaven.com/a/lago_disola
+Autumn Crossing · Greg Zaal · https://polyhaven.com/a/autumn_crossing
+Shudu Lake · Alex Radosnov · https://polyhaven.com/a/shudu_lake
+Processed into log-radiance panoramas, latitude bands, reduced-resolution variants and scene thumbnails.
+
+RCWRAP / Rectified terrain swatches · CC0 · 地面平面校正、无缝采样
+environments/rc-shudu-road.webp   https://polyhaven.com/a/shudu_lake   Poly Haven
+environments/rc-alpine-road.webp   https://polyhaven.com/a/lago_disola   Poly Haven
+environments/rc-amber-road.webp   https://polyhaven.com/a/autumn_crossing   Poly Haven
+environments/rc-dusk-road.webp   https://polyhaven.com/a/goegap_road   Poly Haven

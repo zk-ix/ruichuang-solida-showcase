@@ -1,144 +1,120 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>广州睿创 · 数字化旗舰展示中心</title>
-<style>
-  :root{--bg:#0b1116;--card:#141d26;--border:rgba(226,232,240,.14);--text:#eef2f7;--muted:#9aa7b8;--gold:#dfc596}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(circle at top,#1a2634 0%,var(--bg) 58%);color:var(--text);min-height:100vh}
-  .wrap{max-width:1360px;margin:0 auto;padding:34px 24px 56px}
-  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-  h1{margin:0 0 8px;font-size:28px;letter-spacing:.4px}
-  header p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-  .pills{display:flex;flex-wrap:wrap;gap:8px}
-  .pill{font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:#cbd5e1}
-  .pill.gold{color:var(--gold);border-color:rgba(223,197,150,.45);background:rgba(223,197,150,.12)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
-  .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
-  .card:hover{transform:translateY(-4px);border-color:rgba(223,197,150,.7);box-shadow:0 20px 44px rgba(0,0,0,.45)}
-  .thumb{position:relative;aspect-ratio:16/10;background:#0a0f14;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-  .card:hover .thumb img{transform:scale(1.03)}
-  .tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(10,14,20,.84);color:var(--gold);border:1px solid rgba(223,197,150,.45)}
-  .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
-  .body h2{margin:0 0 8px;font-size:20px}
-  .body p{margin:0 0 12px;color:#cbd5e1;font-size:13.5px;line-height:1.6}
-  .body ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.75}
-  .cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;background:rgba(223,197,150,.14);color:var(--gold);border:1px solid rgba(223,197,150,.4);transition:background .18s,color .18s}
-  .card:hover .cta{background:var(--gold);color:#11161d}
-  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-  @media (max-width:520px){
-    .wrap{padding:22px 16px 40px}
-    h1{font-size:22px}
-    .grid{grid-template-columns:1fr;gap:16px}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1012">
+  <meta name="referrer" content="no-referrer">
+  <title>广州睿创 · 数字化旗舰展示中心</title>
+  <meta name="description" content="体验 RCWRAP 3D 改色工坊，浏览 4K 选色册，或进入睿创新厂数字孪生展厅。">
+  <meta property="og:title" content="广州睿创 · 数字化旗舰展示中心">
+  <meta property="og:image" content="https://zk-ix.github.io/ruichuang-solida-showcase/studio/looks/wide/01.webp">
+  <link rel="icon" href="showroom/mark.svg">
+  <link rel="stylesheet" href="showroom/portal.css">
+  <script defer src="showroom/portal.js"></script>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1><svg viewBox="0 0 100 68" aria-label="睿创" style="width:30px;height:20px;fill:#dfc596;vertical-align:-3px;margin-right:6px"><polygon points="50,0 100,0 100,2.9 50,2.9"/><polygon points="0,10.2 100,10.2 100,13.7 0,13.7"/><polygon points="0,20.6 48.2,20.6 48.2,24.8 0,24.8"/><polygon points="51.8,20.6 100,20.6 100,24.8 51.8,24.8"/><polygon points="0,32.8 39,32.8 50,29.3 61.4,32.8 100,32.8 100,37.1 61.4,37.1 50,33.7 39,37.1 0,37.1"/><polygon points="0,43.3 100,43.3 100,48.6 3.1,48.6 3.1,62.3 96.9,62.3 96.9,58.1 5.6,58.1 5.6,53 100,53 100,68 0,68"/></svg>广州睿创 · 数字化旗舰展示中心</h1>
-      <p>打开即看：新厂 3D 漫游与建筑实景、RCWRAP 3D 车身改色涂装工坊、10 张 4K 风格视觉大片。电脑与手机端均可直接流畅体验。</p>
+<body id="wrap">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol viewBox="0 0 24 24" id="arrow"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol viewBox="0 0 24 24" id="up"><path d="M5 19 19 5m-12 0h12v12"/></symbol>
+ <symbol viewBox="0 0 24 24" id="phone"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15v-2h-2m0 5v3h3m3-8h2v4m-4 0h1m3 3v1"/></symbol>
+ <symbol viewBox="0 0 24 24" id="pin"><path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z"/><circle cx="12" cy="9" r="2.75"/></symbol>
+ <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke-width="1" d="M6 4v16l14-8z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<header class="mast page">
+  <a class="brand" href="#wrap" aria-label="广州睿创，返回展示中心顶部"><img src="showroom/mark.svg" width="36" height="25" alt=""><strong>广州睿创</strong><span>数字化旗舰展示中心</span></a>
+  <nav aria-label="展示中心">
+    <a href="#wrap" class="active">改色工坊</a><a href="#factory">新厂漫游</a><a href="#collection">涂装图集</a>
+  </nav>
+  <button class="scan" data-scan="home" aria-label="扫码打开展示中心" aria-haspopup="dialog"><svg class="icon"><use href="#phone"/></svg><span>手机打开</span></button>
+</header>
+<main class="page">
+  <section class="car" aria-labelledby="title">
+    <div class="theatre">
+      <a class="screen" id="photo" href="studio/?lang=zh#rc1=183K-K052-GAF5-R3" aria-label="在工坊打开 Corvette C8 竞速橙" draggable="false">
+        <img id="still" src="studio/looks/wide/01.webp" width="1600" height="900" alt="荒漠落日下的 Corvette C8 竞速橙" fetchpriority="high" draggable="false">
+        <span class="place"><svg class="icon"><use href="#pin"/></svg><span id="scene">荒漠落日</span></span>
+      </a>
+      <div class="model" aria-live="polite" aria-atomic="true"><span id="car">Corvette C8</span><i></i><span id="film">竞速橙</span><span id="sku">TPU-0123</span></div>
+      <div class="intro">
+        <img class="wordmark" src="studio/looks/thumb/logo.webp" width="918" height="153" alt="RCWRAP">
+        <h1 id="title">3D 改色工坊</h1>
+        <div class="stats"><span><b>11</b> 款车型</span><span><b>540</b> 款膜色</span><span><b>23</b> 个场景</span></div>
+        <div class="actions">
+          <a id="start" class="action primary" href="studio/?lang=zh#rc1=183K-K052-GAF5-R3">开始试色 <svg class="icon"><use href="#arrow"/></svg></a>
+          <a id="reel" class="action" href="studio/?lang=zh&amp;roadtrip=1&amp;reel=1#rc1=183K-K052-GAF5-R3"><svg class="icon"><use href="#play"/></svg>四站巡展</a>
+        </div>
+        <div class="shortcuts">
+          <a id="desk" href="studio/?lang=zh&amp;desk=1#rc1=183K-K052-GAF5-R3">门店专业版 <svg class="icon"><use href="#up"/></svg></a>
+          <button data-scan="look" aria-haspopup="dialog"><svg class="icon"><use href="#phone"/></svg> 扫码试同款</button>
+        </div>
+      </div>
     </div>
-    <div class="pills">
-      <span class="pill gold">真实光影 · 电影级画质</span>
-      <span class="pill">新厂数字孪生 · 18 张建筑图</span>
-      <span class="pill">RCWRAP 3D 改色 · 10 张 4K 大片</span>
+    <div class="selection">
+      <div class="chips" role="group" aria-label="选择车型和膜色">
+        <button class="picker p0" data-no="01" data-place="荒漠落日" data-sku="TPU-0123" data-code="183K-K052-GAF5-R3" aria-label="Corvette C8，竞速橙" aria-pressed="true">
+          <i aria-hidden="true"></i><span><strong>Corvette C8</strong><small>竞速橙</small></span>
+        </button>
+        <button class="picker p1" data-no="04" data-place="属都湖畔" data-sku="TPU-0370" data-code="12AF-P052-G1C0-M7" aria-label="911 GT3，变色龙绿蓝紫" aria-pressed="false">
+          <i aria-hidden="true"></i><span><strong>911 GT3</strong><small>变色龙绿蓝紫</small></span>
+        </button>
+        <button class="picker p2" data-no="06" data-place="玻璃连廊" data-sku="TPU-0086" data-code="112G-D05A-F1C6-GB" aria-label="M4 CSL，液态金属星瀚银" aria-pressed="false">
+          <i aria-hidden="true"></i><span><strong>M4 CSL</strong><small>液态金属星瀚银</small></span>
+        </button>
+        <button class="picker p3" data-no="03" data-place="深秋林道" data-sku="TPU-0088" data-code="1A2J-N052-GAFK-3C" aria-label="Defender 110，坎布里亚绿" aria-pressed="false">
+          <i aria-hidden="true"></i><span><strong>Defender 110</strong><small>坎布里亚绿</small></span>
+        </button>
+      </div>
+      <a class="album-link" href="studio/looks/index.html"><span>看选色册</span><span>24 张 4K 样片</span><svg class="icon"><use href="#up"/></svg></a>
     </div>
-  </header>
-
-  <section class="grid">
-    <a class="card" href="%E7%9D%BF%E5%88%9B%E6%96%B0%E5%8E%82_%E7%85%A7%E7%89%87%E7%BA%A7%E6%97%97%E8%88%B0%E6%BC%AB%E6%B8%B8.html">
-      <div class="thumb">
-        <img src="solida_renders/02_solida_blockbusters/S06_外部夜景SOLIDA升级版_无假楼梯含6F_Logo花园.png" alt="全楼层 3D 漫游" />
-        <span class="tag">新厂主入口</span>
-      </div>
-      <div class="body">
-        <h2>全楼层 3D 漫游 + 360° 实景</h2>
-        <p>真实材质与清透光影，支持 1F–6F 自由漫游。点击顶部「照片360°」可一键切换 12 处实景全景。</p>
-        <ul>
-          <li>支持 1F–6F 自由走动、电梯实乘、楼层拆解与推荐动线</li>
-          <li>顶部可切换「电影画质 / 流畅画质」与第一/第三人称视角</li>
-          <li>实景支持拖拽环视、放大细节，并一键回到对应 3D 位置</li>
-        </ul>
-        <div class="cta"><span>进入新厂 3D 漫游</span><span>→</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="solida_renders/index.html">
-      <div class="thumb">
-        <img src="solida_renders/02_solida_blockbusters/S18_六层SOLIDA乐高模块化全厂透视剖面图_总览.png" alt="18 张高清建筑图集" />
-        <span class="tag">18 张高清建筑图</span>
-      </div>
-      <div class="body">
-        <h2>新厂建筑图集</h2>
-        <p>涵盖外立面、立体库、涂布大厅、智慧中控室与空中花园等核心场景，支持单张高清下载。</p>
-        <ul>
-          <li>基于新厂真实规划绘制，适合会议大屏投屏与汇报配图</li>
-          <li>支持键盘翻页浏览与一键保存原图</li>
-        </ul>
-        <div class="cta"><span>浏览全部 18 张高清图</span><span>→</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="%E7%9D%BF%E5%88%9B%E6%96%B0%E5%8E%82_%E8%BD%BB%E9%87%8F%E5%BE%AE%E4%BF%A1%E9%80%9F%E8%A7%88%E7%89%88_10MB%E5%86%85.html">
-      <div class="thumb">
-        <img src="solida_renders/02_solida_blockbusters/S17_一楼品牌展厅与贴膜超跑转台_SOLIDA迎宾大堂.png" alt="轻量微信速览版" />
-        <span class="tag">单文件仅 3.01 MB · 便于微信发送</span>
-      </div>
-      <div class="body">
-        <h2>轻量微信速览版（单文件零依赖）</h2>
-        <p>可直接将单个 HTML 文件通过微信或邮件发送给客户，点开即可浏览同款清透光影与全楼层空间。</p>
-        <ul>
-          <li>完整保留 6 层建筑空间、主要展陈与参观动线</li>
-          <li>体积极轻，手机与电脑端均可快速加载</li>
-        </ul>
-        <div class="cta"><span>打开轻量速览版</span><span>→</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="wrap-studio/index.html">
-      <div class="thumb">
-        <img src="wrap-studio/cover.jpg" alt="RCWRAP 3D 车身改色与涂装工坊" />
-        <span class="tag">3D 改色工坊 · 手机/电脑丝滑体验</span>
-      </div>
-      <div class="body">
-        <h2>RCWRAP 3D 车身改色与涂装工坊</h2>
-        <p>内置 540 款睿创色卡与 11 套带涂装高定方案，支持一键换色换拉花、360° 环视、2D 定制与高清出图。</p>
-        <ul>
-          <li>支持 BMW M4 与 Huracán GT3 双车型秒切，融入官方 RC 标与 RCWRAP 英文标</li>
-          <li>一键切换 11 套赛道 / 国潮 / 黑金 / 赛博带图案涂装，支持一键「巡展」演示</li>
-          <li>针对手机端与微信优化打开速度与手势操作，支持长按保存 2K 海报与 4 视图</li>
-        </ul>
-        <div class="cta"><span>进入 3D 改色涂装工坊</span><span>→</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="wrap-gallery/index.html">
-      <div class="thumb">
-        <img src="wrap-gallery/cover.jpg" alt="RCWRAP 4K 高定涂装大片图集" />
-        <span class="tag">10 张 4K 风格大片 · 3840×2160</span>
-      </div>
-      <div class="body">
-        <h2>RCWRAP 4K 高定涂装大片图集</h2>
-        <p>精选 10 种风格迥异的 4K 实机渲染大片，涵盖官方厂涂、雨夜黑金、东方朱砂、勒芒海湾、赛博与极光等系列。</p>
-        <ul>
-          <li>全系 3840×2160 真 4K 超清画质，突出官方 RC 飞鸟标与 RCWRAP 品牌标识</li>
-          <li>支持按车型与风格筛选、全屏缩放浏览与一键下载 4K 原图用于汇报展示</li>
-          <li>每张大片均支持「3D 展厅看同款」，一键直达同款涂装的 3D 互动实景</li>
-        </ul>
-        <div class="cta"><span>浏览全部 10 张 4K 大片</span><span>→</span></div>
-      </div>
-    </a>
   </section>
-
-  <footer>
-    <span>广州睿创 · 新厂数字孪生与 RCWRAP 3D 改色视觉展示中心</span>
-    <span>支持电脑端 Chrome / Edge 及手机微信直接打开</span>
-  </footer>
-</div>
+  <section class="shelf" id="factory" aria-labelledby="fac">
+    <div class="shelfHead"><h2 id="fac">新厂数字孪生</h2><span>SOLIDA</span></div>
+    <div class="grid">
+      <a class="tile" href="%E7%9D%BF%E5%88%9B%E6%96%B0%E5%8E%82_%E7%85%A7%E7%89%87%E7%BA%A7%E6%97%97%E8%88%B0%E6%BC%AB%E6%B8%B8.html">
+        <div class="cover"><img src="showroom/tour.webp" alt="夜色下的 SOLIDA 厂区" width="884" height="497" loading="lazy" decoding="async"></div>
+        <div class="tileText"><div><h3>新厂 3D 漫游</h3><p>6 层空间 · 12 个 360° 全景机位</p></div><svg class="icon"><use href="#arrow"/></svg></div>
+      </a>
+      <a class="tile" href="solida_renders/index.html">
+        <div class="cover"><img src="showroom/building.webp" alt="六层建筑透视图" width="884" height="497" loading="lazy" decoding="async"></div>
+        <div class="tileText"><div><h3>新厂建筑图集</h3><p>18 张建筑效果图 · 可下载原图</p></div><svg class="icon"><use href="#arrow"/></svg></div>
+      </a>
+      <a class="tile" href="%E7%9D%BF%E5%88%9B%E6%96%B0%E5%8E%82_%E8%BD%BB%E9%87%8F%E5%BE%AE%E4%BF%A1%E9%80%9F%E8%A7%88%E7%89%88_10MB%E5%86%85.html">
+        <div class="cover"><img src="showroom/mini.webp" alt="展厅与汽车转台" width="884" height="497" loading="lazy" decoding="async"></div>
+        <div class="tileText"><div><h3>轻量微信速览</h3><p>单文件 · 约 3 MB · 可离线打开</p></div><svg class="icon"><use href="#arrow"/></svg></div>
+      </a>
+    </div>
+  </section>
+  <section class="shelf" id="collection" aria-labelledby="coll">
+    <div class="shelfHead"><h2 id="coll">选色与涂装</h2><span>RCWRAP</span></div>
+    <div class="grid">
+      <a class="tile" href="studio/looks/index.html">
+        <div class="cover"><img src="studio/looks/thumb/10.webp" alt="雪岭下的变色膜 Porsche 911 GT3" width="884" height="497" loading="lazy" decoding="async"></div>
+        <div class="tileText"><div><h3>一色六光 · 选色册</h3><p>24 张 4K 样片 · 上车试同款</p></div><svg class="icon"><use href="#arrow"/></svg></div>
+      </a>
+      <a class="tile" href="wrap-studio/index.html">
+        <div class="cover"><img src="showroom/classic.webp" alt="经典蓝白涂装 BMW M4" width="884" height="497" loading="lazy" decoding="async"></div>
+        <div class="tileText"><div><h3>双车涂装工坊</h3><p>BMW M4 与 Huracán GT3 · 11 套涂装</p></div><svg class="icon"><use href="#arrow"/></svg></div>
+      </a>
+      <a class="tile" href="wrap-gallery/index.html">
+        <div class="cover"><img src="showroom/gallery.webp" alt="黑金涂装 Huracán GT3" width="884" height="497" loading="lazy" decoding="async"></div>
+        <div class="tileText"><div><h3>高定涂装图集</h3><p>10 张 4K 作品 · 可进入同款 3D 场景</p></div><svg class="icon"><use href="#arrow"/></svg></div>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="page"><p>广州睿创 <i></i> 车身颜色为屏幕模拟，选色请以实物膜样为准。</p>
+  <div><a href="studio/CREDITS.txt">素材署名</a><a href="studio/THIRD_PARTY_NOTICES.txt">开源许可</a><a href="#wrap">回到顶部 ↑</a></div>
+</footer>
+<dialog id="handoff" aria-labelledby="qr-title">
+  <form method="dialog"><button aria-label="关闭"><svg class="icon"><use href="#cross"/></svg></button></form>
+  <h2 id="qr-title">用手机打开</h2>
+  <p id="qr-label"></p>
+  <img id="qr" alt="用手机扫描二维码" width="280" height="280">
+  <div class="qnav"><button id="copy">复制链接</button><a href="studio/?lang=zh#rc1=183K-K052-GAF5-R3" id="go">直接打开 ↗</a></div>
+  <div id="copied" role="status"></div>
+</dialog>
+<noscript><p class="page">启用 JavaScript 可切换方案或扫码。也可以直接点击开始试色。</p></noscript>
 </body>
 </html>
