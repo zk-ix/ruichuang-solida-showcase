@@ -1,0 +1,134 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d1218;--gold:#efcb91;--muted:#acbac7;--rule:#ffffff22;--radius:12px;font:15px/1.6 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#f6f6f2;background:var(--bg);scroll-padding-top:16px}
+body,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse 80% 640px at 65% 1%,#1a2530,transparent);min-height:100vh}
+a,button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+img,video{display:block}
+.symbols{position:absolute;width:0;height:0}
+svg{display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.page{max-width:1536px;margin:auto;padding:0 clamp(20px,4.6vw,72px)}
+header,nav,h1,footer,.sectionHead,.caption,.links,.links a,.filters,.chapter,.tools,.info{display:flex;align-items:center}
+header,footer,.sectionHead,.caption,.info,.tools{justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--rule)}
+h1{font-weight:600;letter-spacing:.12em;font-size:20px;gap:14px}
+h1 span{font-size:14px;border-left:1px solid #ffffff42;padding-left:14px;color:var(--muted);font-weight:400}
+nav{gap:clamp(18px,3vw,40px);color:#cdd6de;font-size:14px}
+.hub{color:var(--gold)}
+#film{display:grid;grid-template-columns:1.78fr 1fr;gap:clamp(30px,4.7vw,76px);align-items:center;margin:34px 0 45px}
+.stage{width:100%;aspect-ratio:16/9;position:relative;isolation:isolate;background:#05090c;border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 34px #0003}
+video{width:100%;height:100%;object-fit:contain}
+.play{position:absolute;inset:0;display:grid;place-items:center;z-index:2;width:100%;height:100%;background:linear-gradient(transparent 68%,#0004)}
+.play svg{padding:22px;width:78px;height:78px;color:white;fill:currentColor;stroke-width:.5;background:#0c141c99;border:1px solid #ffffffe0;border-radius:100%;transition:.18s ease}
+.play:hover svg{color:#172028;background:var(--gold);border-color:var(--gold);transform:scale(1.06)}
+.time{position:absolute;z-index:3;pointer-events:none;right:17px;bottom:16px;background:#0c1218bf;border-radius:4px;font:13px/1.2 Consolas,monospace;letter-spacing:.06em;padding:5px 9px}
+.play[hidden]+.time{display:none}
+.kicker{color:var(--gold);letter-spacing:.12em;font-size:13px}
+.story h2{font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.14em;font-size:clamp(52px,5vw,77px);line-height:1.18;margin:13px 0;font-weight:500}
+.story p{max-width:28em;line-height:1.9;font-size:clamp(14px,1.18vw,17px);color:#ced6de}
+.chapter{margin:clamp(17px,2.1vw,34px) 0 21px;border-block:1px solid var(--rule);padding:14px 0}
+.chapter button{display:grid;text-align:left;flex:auto;font-size:14px;gap:2px}
+.chapter button+button{padding-left:clamp(12px,1.75vw,26px);border-left:1px solid var(--rule)}
+.chapter span{font:13px/1.45 Consolas,monospace;color:var(--gold);letter-spacing:.05em}
+.links{gap:24px;color:#dee5ec;font-size:14px}
+.links a{gap:6px;white-space:nowrap;padding:3px 0}
+.links a:first-child{color:var(--gold)}
+.links svg{width:17px;height:17px}
+.story .notice{font-size:13px;margin-top:6px;color:var(--gold)}
+#gallery{border-top:1px solid var(--rule);padding:25px 0 42px}
+.sectionHead h2{display:flex;align-items:baseline;gap:14px;font-weight:500;font-size:25px;letter-spacing:.065em}
+.sectionHead p,small,footer{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0}
+.filters{flex-wrap:wrap;gap:9px;margin:17px 0 24px}
+.filters button,.get,.tools button,.slide button{border:1px solid var(--rule);border-radius:99px}
+.filters button{font-size:14px;padding:7px 19px;color:#d3dae2}
+.filters button:hover{border-color:#efcb9166;color:var(--gold)}
+.filters button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1b1b}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(14px,1.65vw,26px)}
+.card{min-width:0}
+.photo{display:block;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1.72;background:#19232e}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .32s ease}
+.card[data-key=silos] .photo{background:#1a222a}
+.card[data-key=silos] .photo img,.card[data-key=silos-model] .photo img{object-fit:contain}
+.card[data-key=silos-model] .photo{background:linear-gradient(125deg,#56636f,#2d3844)}
+.card[data-key=silos-model] img{padding:3%}
+.card[data-key=silos-detail] img{object-position:50% 45%}
+.card[data-key=campus-model] img{object-position:50% 55%}
+.expand,.get,.tools button,.slide button{display:grid;place-items:center;flex:none}
+.expand{position:absolute;border-radius:6px;right:10px;top:10px;background:#0d1218b8;color:white;width:32px;height:32px;opacity:0}
+@media(hover:hover){.photo:hover .expand,.photo:focus-visible .expand{opacity:1}.card:not([data-cat=silos]) .photo:hover img{transform:scale(1.028)}}
+.caption{padding:13px 1px 0;gap:6px}
+h3{font-size:16px;font-weight:500;margin-bottom:2px;letter-spacing:.03em}
+.caption small{font-size:12px}
+.get,.tools button,.slide button{width:42px;height:42px}
+.get{color:#ccd6df}
+.get:hover,.tools button:hover,.slide button:hover{border-color:#efcb9166;color:var(--gold)}
+footer{border-top:1px solid var(--rule);padding:22px 0 32px;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold)}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;color:inherit;background:#0a0e13fa;margin:0;padding:12px max(24px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+dialog::backdrop{background:#090d11}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+#viewer .links{flex-wrap:wrap;gap:14px 24px}
+#viewer h2{font-weight:500;font-size:18px}
+#viewer small{font-size:13px}
+.tools{color:#d5dee7;font:14px Consolas,monospace}
+.slide{position:relative;min-height:0;display:grid;place-items:center}
+#image{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;position:absolute;touch-action:pan-y pinch-zoom}
+.slide button{position:absolute;top:50%;transform:translateY(-50%);background:#09101cba;color:white;border-color:#fff5}
+#next{right:0}#prev{left:0}#prev svg{transform:rotate(180deg)}
+.info{gap:14px;flex-wrap:wrap;padding:5px 0 0}
+@media(max-width:1030px){
+ #film{grid-template-columns:1.6fr 1fr;gap:24px}
+ .story h2{font-size:40px;margin:6px 0}
+ .story p{line-height:1.65}
+ .chapter{margin:12px 0;padding:9px 0}
+ .chapter button{font-size:13px}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .page{padding:0 18px}
+ header{height:67px}
+ h1{font-size:17px;gap:10px}h1 img{width:29px;height:21px}
+ h1 span{display:none}
+ nav{gap:16px;font-size:13px}
+ #film{display:flex;flex-direction:column;align-items:stretch;gap:17px;margin:19px 0 24px}
+ .play svg{width:56px;height:56px;padding:14px}
+ .time{font-size:11px;right:11px;bottom:10px}
+ .story{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:11px 14px}
+ .story h2{grid-area:1/1;margin:0;font-size:34px;line-height:1}
+ .kicker{grid-area:1/2;font-size:12px;letter-spacing:.025em}
+ .story p,.chapter,.story .links{grid-column:1/-1;margin:0}
+ .story p{max-width:100%}
+ .chapter{padding:8px 0}
+ .chapter button{font-size:13px}
+ .chapter button+button{padding-left:17px}
+ .chapter span{font-size:12px}
+ .story .links{justify-content:space-between}
+ #gallery{padding-top:16px}
+ .sectionHead p{font-size:12px}
+ .sectionHead h2{font-size:19px;gap:8px}
+ .filters{gap:6px;margin:13px 0 18px}
+ .filters button{font-size:13px;padding:6px 12px}
+ dialog{padding:9px 12px max(17px,env(safe-area-inset-bottom))}
+ #viewer .links{font-size:14px}
+ .slide button{top:auto;bottom:0;transform:none}
+ .slide{padding-bottom:46px}
+ #image{top:0;height:calc(100% - 46px)}
+}
+@media(max-width:600px){
+ #grid{grid-template-columns:1fr;gap:23px}
+ .caption{padding-top:10px}
+ .sectionHead p{display:none}
+ .sectionHead:after{content:"点击放大 · 下载原图";color:var(--muted);font-size:12px}
+ .photo{aspect-ratio:1.5}
+ .card[data-key=silos] .photo{aspect-ratio:1817/866}
+ .card[data-key=silos-model] .photo{aspect-ratio:2.08}
+ .card[data-key=campus] .photo{aspect-ratio:16/9}
+ .info{gap:5px}.info .links{width:100%;justify-content:space-between}
+}
+@media(max-width:380px){.page{padding:0 13px}nav{gap:10px;font-size:12px}h1{font-size:15px;letter-spacing:.03em}.kicker{font-size:11px}.filters button{padding-inline:9px}.story h2{font-size:29px}}
+@media(max-height:520px) and (orientation:landscape){dialog[open]{display:block;padding:0}#viewer .tools{position:absolute;inset:7px 10px auto;z-index:2}#viewer .tools>*{background:#0a0e13aa;padding:6px;border-radius:20px}#viewer .slide{height:100%;padding:0}#image{height:100%}#viewer .info{display:none}.slide button{top:50%;transform:translateY(-50%);bottom:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

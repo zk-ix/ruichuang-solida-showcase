@@ -1,506 +1,155 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>睿创新厂 SOLIDA-1 银白极净升级大片画廊（18 张）</title>
-<style>
-  :root {
-    --bg: #0f141b;
-    --panel: #171e28;
-    --border: rgba(216, 226, 238, 0.14);
-    --text: #eef2f7;
-    --muted: #98a6b8;
-    --gold: #d8b268;
-    --silver: #cbd5e1;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at top right, #1b2432 0%, var(--bg) 52%);
-    color: var(--text);
-    min-height: 100vh;
-  }
-  header {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 28px 28px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .brand h1 {
-    margin: 0 0 6px;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-  }
-  .brand h1 span { color: var(--gold); }
-  .brand p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 13.5px;
-    line-height: 1.5;
-  }
-  .nav-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 15px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.05);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 13px;
-  }
-  .nav-back:hover { border-color: var(--gold); color: var(--gold); }
-  .filters {
-    max-width: 1480px;
-    margin: 18px auto 8px;
-    padding: 0 28px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .fbtn {
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--silver);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-  .fbtn.active, .fbtn:hover {
-    background: rgba(216,178,104,0.16);
-    border-color: var(--gold);
-    color: #fff;
-  }
-  main {
-    max-width: 1480px;
-    margin: 14px auto 48px;
-    padding: 0 28px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
-    gap: 20px;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-  .card:hover { transform: translateY(-3px); border-color: rgba(216,178,104,0.55); }
-  .card.hidden { display: none; }
-  .img-wrap {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    position: relative;
-    aspect-ratio: 3 / 2;
-    background: #0a0e14;
-    overflow: hidden;
-    cursor: zoom-in;
-  }
-  .img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.35s ease;
-  }
-  .card:hover .img-wrap img { transform: scale(1.03); }
-  .idx {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: rgba(10,14,20,0.75);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-  }
-  .cat {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(15,20,27,0.78);
-    color: #e2e8f0;
-    font-size: 11.5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.14);
-  }
-  .meta { padding: 14px 16px 15px; }
-  .meta h3 {
-    margin: 0 0 8px;
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-  .sub {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .qc {
-    color: #86efac;
-    background: rgba(34,197,94,0.12);
-    border: 1px solid rgba(34,197,94,0.3);
-    padding: 2px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(6,9,14,0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 24px;
-    z-index: 999;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox img {
-    max-width: 94vw;
-    max-height: 82vh;
-    border-radius: 10px;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.65);
-  }
-  #lb-bar {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: #e2e8f0;
-    font-size: 14px;
-  }
-  #lb-bar a, #lb-bar button {
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--text);
-    padding: 6px 13px;
-    border-radius: 8px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  #lb-bar a:hover, #lb-bar button:hover { border-color: var(--gold); color: var(--gold); }
-  .qc-warn { color: #fbbf24; background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.35); }
-  .qc-muted { color: #94a3b8; background: rgba(148,163,184,0.12); border-color: rgba(148,163,184,0.32); }
-  .qc-err { color: #f87171; background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.35); }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>睿创新厂 · 协同｜宣传片与建筑图集</title>
+<meta name="theme-color" content="#0d1218">
+<meta name="description" content="用 80 秒走进睿创新厂。看南侧供料罐、智能立库、涂布与流延、数字中控及空中花园。23 张规划图像可放大、下载。">
+<meta property="og:title" content="睿创新厂 · 协同｜宣传片与建筑图集">
+<meta property="og:description" content="从一卷膜，走进一座智能工厂。80 秒宣传片与 23 张新厂规划影像。">
+<meta property="og:image" content="https://zk-ix.github.io/ruichuang-solida-showcase/solida_renders/factory/cover.jpg">
+<link rel="icon" href="../showroom/mark.svg">
+<link rel="stylesheet" href="gallery.css">
+<script src="gallery.js" defer></script>
 </head>
 <body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6 6m-4 4-6 6m0-6v6h6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<div class="page">
 <header>
-  <div class="brand">
-    <h1><svg viewBox="0 0 100 68" aria-label="睿创" style="width:30px;height:21px;fill:#d8b268;vertical-align:-3px;margin-right:4px"><polygon points="50,0 100,0 100,2.9 50,2.9"/><polygon points="0,10.2 100,10.2 100,13.7 0,13.7"/><polygon points="0,20.6 48.2,20.6 48.2,24.8 0,24.8"/><polygon points="51.8,20.6 100,20.6 100,24.8 51.8,24.8"/><polygon points="0,32.8 39,32.8 50,29.3 61.4,32.8 100,32.8 100,37.1 61.4,37.1 50,33.7 39,37.1 0,37.1"/><polygon points="0,43.3 100,43.3 100,48.6 3.1,48.6 3.1,62.3 96.9,62.3 96.9,58.1 5.6,58.1 5.6,53 100,53 100,68 0,68"/></svg> 睿创新厂 · SOLIDA-1 银白极净升级大片画廊（18 张实景）</h1>
-    <p>100% 基于 1:1 CAD 真相建筑底图 · 银白极净灯塔标准：银白浅灰洁净色调 · 悬空芯轴钢托架零木板压膜 · 6F 900㎡ 睿创 Logo 空中花园 · 彻底清除 SE 假楼梯</p>
-  </div>
-  <a class="nav-back" href="../portal.html">← 返回早安统一总门户</a>
+  <h1><img src="../showroom/mark.svg" width="38" height="26" alt="">睿创新厂<span>影像馆</span></h1>
+  <nav aria-label="站内导航"><a href="#film">宣传片</a><a href="#gallery">图集</a><a class="hub" href="../portal.html#factory">展示中心 <span>↗</span></a></nav>
 </header>
-<div class="filters">
-  <button class="fbtn active" onclick="filterCat('all', this)">全部大片（18）</button>
-  <button class="fbtn" onclick="filterCat('asrs', this)">银白悬空立库</button>
-  <button class="fbtn" onclick="filterCat('garden', this)">6F Logo花园与老板套间</button>
-  <button class="fbtn" onclick="filterCat('exterior', this)">外部夜景与黄昏</button>
-  <button class="fbtn" onclick="filterCat('solida', this)">SOLIDA 极净车间与办公</button>
-</div>
-<main id="grid">
-<article class="card" data-cat="asrs" data-src="02_solida_blockbusters/S01_立库银白悬空挂轴_39m智能立体库1号巷道.png" data-title="立库｜SOLIDA-1 银白浅灰 39m 立体库（悬空芯轴钢托架·零木板压膜）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：立库｜SOLIDA-1 银白浅灰 39m 立体库（悬空芯轴钢托架·零木板压膜）">
-    <img src="02_solida_blockbusters/S01_立库银白悬空挂轴_39m智能立体库1号巷道.png" alt="立库｜SOLIDA-1 银白浅灰 39m 立体库（悬空芯轴钢托架·零木板压膜）" loading="lazy" />
-    <span class="idx">#01</span>
-    <span class="cat">银白悬空立库</span>
-  </button>
-  <div class="meta">
-    <h3>立库｜SOLIDA-1 银白浅灰 39m 立体库（悬空芯轴钢托架·零木板压膜）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
+<main>
+<section id="film" aria-labelledby="film-title">
+  <div class="stage">
+    <video controls playsinline webkit-playsinline preload="none" poster="factory/cover.jpg" aria-label="睿创智能工厂宣传片《协同》" src="factory/coordination.mp4">请打开下方影片链接播放。</video>
+    <button class="play" hidden aria-label="播放宣传片《协同》"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+    <span class="time">01:20</span>
   </div>
-</article>
-<article class="card" data-cat="asrs" data-src="02_solida_blockbusters/S02_悬空芯轴防压膜特写_304不锈钢托架零接触膜面.png" data-title="立库细节｜悬空芯轴 304 不锈钢钢托架特写（膜卷底部全悬空·彻底杜绝压痕）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：立库细节｜悬空芯轴 304 不锈钢钢托架特写（膜卷底部全悬空·彻底杜绝压痕）">
-    <img src="02_solida_blockbusters/S02_悬空芯轴防压膜特写_304不锈钢托架零接触膜面.png" alt="立库细节｜悬空芯轴 304 不锈钢钢托架特写（膜卷底部全悬空·彻底杜绝压痕）" loading="lazy" />
-    <span class="idx">#02</span>
-    <span class="cat">银白悬空立库</span>
-  </button>
-  <div class="meta">
-    <h3>立库细节｜悬空芯轴 304 不锈钢钢托架特写（膜卷底部全悬空·彻底杜绝压痕）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
+  <div class="story">
+    <div class="kicker">睿创智能工厂　 /　 新厂规划宣传片</div>
+    <h2 id="film-title">协同</h2>
+    <p>跟随一卷膜，从原料分散、涂布成膜，到中控派车、立库接卷，看一座工厂如何协同运转。</p>
+    <div class="chapter" aria-label="从指定段落播放">
+      <button data-at="5.75"><span>00:05</span>走进新厂</button>
+      <button data-at="42.5"><span>00:42</span>中控派车</button>
+      <button data-at="67.2917"><span>01:07</span>共挤成膜</button>
     </div>
+    <div class="links"><a href="factory/coordination.mp4" target="_blank" rel="noopener">单独播放 <span>↗</span></a><a href="factory/coordination.mp4" download="睿创智能工厂_协同.mp4"><svg><use href="#save"/></svg> 下载影片</a></div>
+    <p class="notice" hidden role="status">暂时无法内嵌播放，请点「单独播放」。</p>
   </div>
-</article>
-<article class="card" data-cat="asrs" data-src="02_solida_blockbusters/S03_立库银白纵深_39m双堆垛机极净无尘廊道.png" data-title="立库｜SOLIDA-1 银白浅灰 39m 二号巷道纵深全景">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：立库｜SOLIDA-1 银白浅灰 39m 二号巷道纵深全景">
-    <img src="02_solida_blockbusters/S03_立库银白纵深_39m双堆垛机极净无尘廊道.png" alt="立库｜SOLIDA-1 银白浅灰 39m 二号巷道纵深全景" loading="lazy" />
-    <span class="idx">#03</span>
-    <span class="cat">银白悬空立库</span>
-  </button>
-  <div class="meta">
-    <h3>立库｜SOLIDA-1 银白浅灰 39m 二号巷道纵深全景</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
+</section>
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="sectionHead"><h2 id="gallery-title">新厂图集 <small id="counter" aria-live="polite">23 张</small></h2><p>点击图片放大查看，支持下载原图</p></div>
+  <div class="filters" aria-label="按区域查看"><button data-scope="all" aria-pressed="true">全部</button><button data-scope="silos" aria-pressed="false">南侧供料罐</button><button data-scope="exterior" aria-pressed="false">厂区全景</button><button data-scope="asrs" aria-pressed="false">智能立库</button><button data-scope="process" aria-pressed="false">生产车间</button><button data-scope="visit" aria-pressed="false">参观与研发</button><button data-scope="garden" aria-pressed="false">空中花园</button></div>
+  <div id="grid">
+    <article class="card" data-cat="silos" data-key="silos">
+      <a class="photo" href="factory/silos.png" aria-label="放大查看南侧供料罐正面"><img src="factory/preview/silos.webp" alt="南侧供料罐正面" loading="eager" decoding="async" width="1817" height="866"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>南侧供料罐正面</h3><small>AI 效果图　·　1817 × 866</small></div><a class="get" download="睿创新厂_南侧供料罐正面.png" href="factory/silos.png" aria-label="下载南侧供料罐正面原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="silos" data-key="silos-model">
+      <a class="photo" href="factory/silos-model.png" aria-label="放大查看供料罐正立面"><img src="factory/preview/silos-model.webp" alt="供料罐正立面" loading="eager" decoding="async" width="3840" height="1560"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>供料罐正立面</h3><small>白模 · 透明底　·　3840 × 1560</small></div><a class="get" download="睿创新厂_供料罐正立面.png" href="factory/silos-model.png" aria-label="下载供料罐正立面原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="silos" data-key="silos-detail">
+      <a class="photo" href="factory/silos-detail.png" aria-label="放大查看爬梯、走台与支架"><img src="factory/preview/silos-detail.webp" alt="爬梯、走台与支架" loading="eager" decoding="async" width="824" height="1030"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>爬梯、走台与支架</h3><small>影片局部　·　824 × 1030</small></div><a class="get" download="睿创新厂_爬梯、走台与支架.png" href="factory/silos-detail.png" aria-label="下载爬梯、走台与支架原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="exterior" data-key="campus">
+      <a class="photo" href="factory/campus.png" aria-label="放大查看厂区东南全景"><img src="factory/preview/campus.webp" alt="厂区东南全景" loading="lazy" decoding="async" width="3840" height="2160"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>厂区东南全景</h3><small>4K 原帧　·　3840 × 2160</small></div><a class="get" download="睿创新厂_厂区东南全景.png" href="factory/campus.png" aria-label="下载厂区东南全景原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="exterior" data-key="campus-model">
+      <a class="photo" href="factory/campus-model.png" aria-label="放大查看整厂建筑白模"><img src="factory/preview/campus-model.webp" alt="整厂建筑白模" loading="lazy" decoding="async" width="1240" height="1340"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>整厂建筑白模</h3><small>三维白模　·　1240 × 1340</small></div><a class="get" download="睿创新厂_整厂建筑白模.png" href="factory/campus-model.png" aria-label="下载整厂建筑白模原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="asrs" data-key="S01">
+      <a class="photo" href="02_solida_blockbusters/S01_立库银白悬空挂轴_39m智能立体库1号巷道.png" aria-label="放大查看悬空芯轴立库 · 一号巷道"><img src="factory/preview/S01.webp" alt="悬空芯轴立库 · 一号巷道" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>悬空芯轴立库 · 一号巷道</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_悬空芯轴立库一号巷道.png" href="02_solida_blockbusters/S01_立库银白悬空挂轴_39m智能立体库1号巷道.png" aria-label="下载悬空芯轴立库 · 一号巷道原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="asrs" data-key="S02">
+      <a class="photo" href="02_solida_blockbusters/S02_悬空芯轴防压膜特写_304不锈钢托架零接触膜面.png" aria-label="放大查看轴端悬托与不锈钢托架"><img src="factory/preview/S02.webp" alt="轴端悬托与不锈钢托架" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>轴端悬托与不锈钢托架</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_轴端悬托与不锈钢托架.png" href="02_solida_blockbusters/S02_悬空芯轴防压膜特写_304不锈钢托架零接触膜面.png" aria-label="下载轴端悬托与不锈钢托架原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="asrs" data-key="S03">
+      <a class="photo" href="02_solida_blockbusters/S03_立库银白纵深_39m双堆垛机极净无尘廊道.png" aria-label="放大查看双堆垛机 · 二号巷道"><img src="factory/preview/S03.webp" alt="双堆垛机 · 二号巷道" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>双堆垛机 · 二号巷道</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_双堆垛机二号巷道.png" href="02_solida_blockbusters/S03_立库银白纵深_39m双堆垛机极净无尘廊道.png" aria-label="下载双堆垛机 · 二号巷道原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="garden" data-key="S04">
+      <a class="photo" href="02_solida_blockbusters/S04_六楼900平睿创Logo空中花园_高空航拍大片.png" aria-label="放大查看屋顶花园俯瞰"><img src="factory/preview/S04.webp" alt="屋顶花园俯瞰" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>屋顶花园俯瞰</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_屋顶花园俯瞰.png" href="02_solida_blockbusters/S04_六楼900平睿创Logo空中花园_高空航拍大片.png" aria-label="下载屋顶花园俯瞰原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="garden" data-key="S05">
+      <a class="photo" href="02_solida_blockbusters/S05_六楼睿创Logo空中花园_露台漫步黄金黄昏视角.png" aria-label="放大查看空中花园与观景露台"><img src="factory/preview/S05.webp" alt="空中花园与观景露台" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>空中花园与观景露台</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_空中花园与观景露台.png" href="02_solida_blockbusters/S05_六楼睿创Logo空中花园_露台漫步黄金黄昏视角.png" aria-label="下载空中花园与观景露台原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="exterior" data-key="S06">
+      <a class="photo" href="02_solida_blockbusters/S06_外部夜景SOLIDA升级版_无假楼梯含6F_Logo花园.png" aria-label="放大查看厂区蓝调夜景"><img src="factory/preview/S06.webp" alt="厂区蓝调夜景" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>厂区蓝调夜景</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_厂区蓝调夜景.png" href="02_solida_blockbusters/S06_外部夜景SOLIDA升级版_无假楼梯含6F_Logo花园.png" aria-label="下载厂区蓝调夜景原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="exterior" data-key="S07">
+      <a class="photo" href="02_solida_blockbusters/S07_外部黄昏SOLIDA升级版_无假楼梯含6F_Logo花园.png" aria-label="放大查看厂区日落全景"><img src="factory/preview/S07.webp" alt="厂区日落全景" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>厂区日落全景</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_厂区日落全景.png" href="02_solida_blockbusters/S07_外部黄昏SOLIDA升级版_无假楼梯含6F_Logo花园.png" aria-label="下载厂区日落全景原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="process" data-key="S08">
+      <a class="photo" href="02_solida_blockbusters/S08_SOLIDA极净涂布车间_1F银白精密拱形涂布产线.png" aria-label="放大查看洁净涂布产线"><img src="factory/preview/S08.webp" alt="洁净涂布产线" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>洁净涂布产线</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_洁净涂布产线.png" href="02_solida_blockbusters/S08_SOLIDA极净涂布车间_1F银白精密拱形涂布产线.png" aria-label="下载洁净涂布产线原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="visit" data-key="S09">
+      <a class="photo" href="02_solida_blockbusters/S09_二楼全局SOLIDA极净版_2F玻璃参观廊俯瞰1F涂布大厅.png" aria-label="放大查看玻璃参观廊与涂布车间"><img src="factory/preview/S09.webp" alt="玻璃参观廊与涂布车间" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>玻璃参观廊与涂布车间</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_玻璃参观廊与涂布车间.png" href="02_solida_blockbusters/S09_二楼全局SOLIDA极净版_2F玻璃参观廊俯瞰1F涂布大厅.png" aria-label="下载玻璃参观廊与涂布车间原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="process" data-key="S10">
+      <a class="photo" href="02_solida_blockbusters/S10_SOLIDA模块化流延车间_4F银白三层流延与高密闭机组.png" aria-label="放大查看三层共挤流延车间"><img src="factory/preview/S10.webp" alt="三层共挤流延车间" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>三层共挤流延车间</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_三层共挤流延车间.png" href="02_solida_blockbusters/S10_SOLIDA模块化流延车间_4F银白三层流延与高密闭机组.png" aria-label="下载三层共挤流延车间原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="process" data-key="S11">
+      <a class="photo" href="02_solida_blockbusters/S11_SOLIDA乐高模块化配液_5F百余只304不锈钢色浆罐阵.png" aria-label="放大查看色浆储罐阵列"><img src="factory/preview/S11.webp" alt="色浆储罐阵列" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>色浆储罐阵列</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_色浆储罐阵列.png" href="02_solida_blockbusters/S11_SOLIDA乐高模块化配液_5F百余只304不锈钢色浆罐阵.png" aria-label="下载色浆储罐阵列原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="process" data-key="S12">
+      <a class="photo" href="02_solida_blockbusters/S12_SOLIDA精整车间_6F银白高密闭后道贴合复检分切线.png" aria-label="放大查看复检与精整分切"><img src="factory/preview/S12.webp" alt="复检与精整分切" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>复检与精整分切</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_复检与精整分切.png" href="02_solida_blockbusters/S12_SOLIDA精整车间_6F银白高密闭后道贴合复检分切线.png" aria-label="下载复检与精整分切原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="visit" data-key="S13">
+      <a class="photo" href="02_solida_blockbusters/S13_二楼智慧中控与192色墙_SOLIDA灯塔指挥舱.png" aria-label="放大查看数字孪生中控与色板墙"><img src="factory/preview/S13.webp" alt="数字孪生中控与色板墙" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>数字孪生中控与色板墙</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_数字孪生中控与色板墙.png" href="02_solida_blockbusters/S13_二楼智慧中控与192色墙_SOLIDA灯塔指挥舱.png" aria-label="下载数字孪生中控与色板墙原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="visit" data-key="S14">
+      <a class="photo" href="02_solida_blockbusters/S14_三楼SOLIDA研发办公与光学配色走廊_阳光幕墙.png" aria-label="放大查看研发办公与光学实验区"><img src="factory/preview/S14.webp" alt="研发办公与光学实验区" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>研发办公与光学实验区</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_研发办公与光学实验区.png" href="02_solida_blockbusters/S14_三楼SOLIDA研发办公与光学配色走廊_阳光幕墙.png" aria-label="下载研发办公与光学实验区原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="process" data-key="S15">
+      <a class="photo" href="02_solida_blockbusters/S15_SOLIDA乐高高密闭夹层_4F不锈钢螺旋梯与模块化机组.png" aria-label="放大查看不锈钢操作平台与旋梯"><img src="factory/preview/S15.webp" alt="不锈钢操作平台与旋梯" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>不锈钢操作平台与旋梯</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_不锈钢操作平台与旋梯.png" href="02_solida_blockbusters/S15_SOLIDA乐高高密闭夹层_4F不锈钢螺旋梯与模块化机组.png" aria-label="下载不锈钢操作平台与旋梯原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="garden" data-key="S16">
+      <a class="photo" href="02_solida_blockbusters/S16_六楼老板全景套间望Logo空中花园_黄金落日.png" aria-label="放大查看顶层会客厅与花园"><img src="factory/preview/S16.webp" alt="顶层会客厅与花园" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>顶层会客厅与花园</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_顶层会客厅与花园.png" href="02_solida_blockbusters/S16_六楼老板全景套间望Logo空中花园_黄金落日.png" aria-label="下载顶层会客厅与花园原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="visit" data-key="S17">
+      <a class="photo" href="02_solida_blockbusters/S17_一楼品牌展厅与贴膜超跑转台_SOLIDA迎宾大堂.png" aria-label="放大查看迎宾展厅与汽车展台"><img src="factory/preview/S17.webp" alt="迎宾展厅与汽车展台" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>迎宾展厅与汽车展台</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_迎宾展厅与汽车展台.png" href="02_solida_blockbusters/S17_一楼品牌展厅与贴膜超跑转台_SOLIDA迎宾大堂.png" aria-label="下载迎宾展厅与汽车展台原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
+    <article class="card" data-cat="exterior" data-key="S18">
+      <a class="photo" href="02_solida_blockbusters/S18_六层SOLIDA乐高模块化全厂透视剖面图_总览.png" aria-label="放大查看全厂空间剖视"><img src="factory/preview/S18.webp" alt="全厂空间剖视" loading="lazy" decoding="async" width="1536" height="1024"><span class="expand"><svg><use href="#expand"/></svg></span></a>
+      <div class="caption"><div><h3>全厂空间剖视</h3><small>效果图　·　1536 × 1024</small></div><a class="get" download="睿创新厂_全厂空间剖视.png" href="02_solida_blockbusters/S18_六层SOLIDA乐高模块化全厂透视剖面图_总览.png" aria-label="下载全厂空间剖视原图" title="下载原图"><svg><use href="#save"/></svg></a></div>
+    </article>
   </div>
-</article>
-<article class="card" data-cat="garden" data-src="02_solida_blockbusters/S04_六楼900平睿创Logo空中花园_高空航拍大片.png" data-title="6F 空中花园｜900㎡ 屋顶露台睿创官方层叠 Logo + RC 绿植地景航拍">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：6F 空中花园｜900㎡ 屋顶露台睿创官方层叠 Logo + RC 绿植地景航拍">
-    <img src="02_solida_blockbusters/S04_六楼900平睿创Logo空中花园_高空航拍大片.png" alt="6F 空中花园｜900㎡ 屋顶露台睿创官方层叠 Logo + RC 绿植地景航拍" loading="lazy" />
-    <span class="idx">#04</span>
-    <span class="cat">6F Logo花园与老板套间</span>
-  </button>
-  <div class="meta">
-    <h3>6F 空中花园｜900㎡ 屋顶露台睿创官方层叠 Logo + RC 绿植地景航拍</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="garden" data-src="02_solida_blockbusters/S05_六楼睿创Logo空中花园_露台漫步黄金黄昏视角.png" data-title="6F 空中花园｜漫步在睿创 Logo 绿化露台望向老板全景套间">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：6F 空中花园｜漫步在睿创 Logo 绿化露台望向老板全景套间">
-    <img src="02_solida_blockbusters/S05_六楼睿创Logo空中花园_露台漫步黄金黄昏视角.png" alt="6F 空中花园｜漫步在睿创 Logo 绿化露台望向老板全景套间" loading="lazy" />
-    <span class="idx">#05</span>
-    <span class="cat">6F Logo花园与老板套间</span>
-  </button>
-  <div class="meta">
-    <h3>6F 空中花园｜漫步在睿创 Logo 绿化露台望向老板全景套间</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="exterior" data-src="02_solida_blockbusters/S06_外部夜景SOLIDA升级版_无假楼梯含6F_Logo花园.png" data-title="外部夜景｜39.5m 蓝调暖夜地标（无假楼梯 · 含 6F 亮灯 Logo 花园与精准 RC 标）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：外部夜景｜39.5m 蓝调暖夜地标（无假楼梯 · 含 6F 亮灯 Logo 花园与精准 RC 标）">
-    <img src="02_solida_blockbusters/S06_外部夜景SOLIDA升级版_无假楼梯含6F_Logo花园.png" alt="外部夜景｜39.5m 蓝调暖夜地标（无假楼梯 · 含 6F 亮灯 Logo 花园与精准 RC 标）" loading="lazy" />
-    <span class="idx">#06</span>
-    <span class="cat">外部夜景与黄昏</span>
-  </button>
-  <div class="meta">
-    <h3>外部夜景｜39.5m 蓝调暖夜地标（无假楼梯 · 含 6F 亮灯 Logo 花园与精准 RC 标）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净 · 官方RC精准贴合</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="exterior" data-src="02_solida_blockbusters/S07_外部黄昏SOLIDA升级版_无假楼梯含6F_Logo花园.png" data-title="外部黄昏｜39.5m 黄金落日全景（无假楼梯 · 含 6F 睿创 Logo 绿化露台）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：外部黄昏｜39.5m 黄金落日全景（无假楼梯 · 含 6F 睿创 Logo 绿化露台）">
-    <img src="02_solida_blockbusters/S07_外部黄昏SOLIDA升级版_无假楼梯含6F_Logo花园.png" alt="外部黄昏｜39.5m 黄金落日全景（无假楼梯 · 含 6F 睿创 Logo 绿化露台）" loading="lazy" />
-    <span class="idx">#07</span>
-    <span class="cat">外部夜景与黄昏</span>
-  </button>
-  <div class="meta">
-    <h3>外部黄昏｜39.5m 黄金落日全景（无假楼梯 · 含 6F 睿创 Logo 绿化露台）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净 · 官方RC精准贴合</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S08_SOLIDA极净涂布车间_1F银白精密拱形涂布产线.png" data-title="SOLIDA-1 洁净车间｜1F 银白浅灰精密涂布产线（零杂色）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：SOLIDA-1 洁净车间｜1F 银白浅灰精密涂布产线（零杂色）">
-    <img src="02_solida_blockbusters/S08_SOLIDA极净涂布车间_1F银白精密拱形涂布产线.png" alt="SOLIDA-1 洁净车间｜1F 银白浅灰精密涂布产线（零杂色）" loading="lazy" />
-    <span class="idx">#08</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>SOLIDA-1 洁净车间｜1F 银白浅灰精密涂布产线（零杂色）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S09_二楼全局SOLIDA极净版_2F玻璃参观廊俯瞰1F涂布大厅.png" data-title="二楼全局｜SOLIDA-1 银白极净版二楼玻璃廊俯瞰一楼涂布车间">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：二楼全局｜SOLIDA-1 银白极净版二楼玻璃廊俯瞰一楼涂布车间">
-    <img src="02_solida_blockbusters/S09_二楼全局SOLIDA极净版_2F玻璃参观廊俯瞰1F涂布大厅.png" alt="二楼全局｜SOLIDA-1 银白极净版二楼玻璃廊俯瞰一楼涂布车间" loading="lazy" />
-    <span class="idx">#09</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>二楼全局｜SOLIDA-1 银白极净版二楼玻璃廊俯瞰一楼涂布车间</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S10_SOLIDA模块化流延车间_4F银白三层流延与高密闭机组.png" data-title="SOLIDA-1 模块化｜4F 银白浅灰精密三层流延复合洁净车间">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：SOLIDA-1 模块化｜4F 银白浅灰精密三层流延复合洁净车间">
-    <img src="02_solida_blockbusters/S10_SOLIDA模块化流延车间_4F银白三层流延与高密闭机组.png" alt="SOLIDA-1 模块化｜4F 银白浅灰精密三层流延复合洁净车间" loading="lazy" />
-    <span class="idx">#10</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>SOLIDA-1 模块化｜4F 银白浅灰精密三层流延复合洁净车间</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S11_SOLIDA乐高模块化配液_5F百余只304不锈钢色浆罐阵.png" data-title="SOLIDA-1 乐高模块｜5F 全自动160 只 304 不锈钢色浆罐模块化配液夹层">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：SOLIDA-1 乐高模块｜5F 全自动160 只 304 不锈钢色浆罐模块化配液夹层">
-    <img src="02_solida_blockbusters/S11_SOLIDA乐高模块化配液_5F百余只304不锈钢色浆罐阵.png" alt="SOLIDA-1 乐高模块｜5F 全自动160 只 304 不锈钢色浆罐模块化配液夹层" loading="lazy" />
-    <span class="idx">#11</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>SOLIDA-1 乐高模块｜5F 全自动160 只 304 不锈钢色浆罐模块化配液夹层</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S12_SOLIDA精整车间_6F银白高密闭后道贴合复检分切线.png" data-title="SOLIDA-1 后道模块｜6F 银白极净 50 台贴合·复检·分切模块化车间">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：SOLIDA-1 后道模块｜6F 银白极净 50 台贴合·复检·分切模块化车间">
-    <img src="02_solida_blockbusters/S12_SOLIDA精整车间_6F银白高密闭后道贴合复检分切线.png" alt="SOLIDA-1 后道模块｜6F 银白极净 50 台贴合·复检·分切模块化车间" loading="lazy" />
-    <span class="idx">#12</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>SOLIDA-1 后道模块｜6F 银白极净 50 台贴合·复检·分切模块化车间</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S13_二楼智慧中控与192色墙_SOLIDA灯塔指挥舱.png" data-title="2F 智慧中控｜SOLIDA-1 银白灯塔中控大厅与 192 色汽车膜展示墙">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：2F 智慧中控｜SOLIDA-1 银白灯塔中控大厅与 192 色汽车膜展示墙">
-    <img src="02_solida_blockbusters/S13_二楼智慧中控与192色墙_SOLIDA灯塔指挥舱.png" alt="2F 智慧中控｜SOLIDA-1 银白灯塔中控大厅与 192 色汽车膜展示墙" loading="lazy" />
-    <span class="idx">#13</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>2F 智慧中控｜SOLIDA-1 银白灯塔中控大厅与 192 色汽车膜展示墙</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S14_三楼SOLIDA研发办公与光学配色走廊_阳光幕墙.png" data-title="3F 研发办公｜SOLIDA-1 极简银白采光研发走廊与光学检测实验室">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：3F 研发办公｜SOLIDA-1 极简银白采光研发走廊与光学检测实验室">
-    <img src="02_solida_blockbusters/S14_三楼SOLIDA研发办公与光学配色走廊_阳光幕墙.png" alt="3F 研发办公｜SOLIDA-1 极简银白采光研发走廊与光学检测实验室" loading="lazy" />
-    <span class="idx">#14</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>3F 研发办公｜SOLIDA-1 极简银白采光研发走廊与光学检测实验室</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S15_SOLIDA乐高高密闭夹层_4F不锈钢螺旋梯与模块化机组.png" data-title="SOLIDA-1 标杆同款｜4F 304 不锈钢模块化操作平台 · 螺旋钢梯与高密闭机组">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：SOLIDA-1 标杆同款｜4F 304 不锈钢模块化操作平台 · 螺旋钢梯与高密闭机组">
-    <img src="02_solida_blockbusters/S15_SOLIDA乐高高密闭夹层_4F不锈钢螺旋梯与模块化机组.png" alt="SOLIDA-1 标杆同款｜4F 304 不锈钢模块化操作平台 · 螺旋钢梯与高密闭机组" loading="lazy" />
-    <span class="idx">#15</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>SOLIDA-1 标杆同款｜4F 304 不锈钢模块化操作平台 · 螺旋钢梯与高密闭机组</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="garden" data-src="02_solida_blockbusters/S16_六楼老板全景套间望Logo空中花园_黄金落日.png" data-title="6F 老板套间｜全景落地窗直望 900㎡ 睿创 Logo 空中花园露台（黄金黄昏）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：6F 老板套间｜全景落地窗直望 900㎡ 睿创 Logo 空中花园露台（黄金黄昏）">
-    <img src="02_solida_blockbusters/S16_六楼老板全景套间望Logo空中花园_黄金落日.png" alt="6F 老板套间｜全景落地窗直望 900㎡ 睿创 Logo 空中花园露台（黄金黄昏）" loading="lazy" />
-    <span class="idx">#16</span>
-    <span class="cat">6F Logo花园与老板套间</span>
-  </button>
-  <div class="meta">
-    <h3>6F 老板套间｜全景落地窗直望 900㎡ 睿创 Logo 空中花园露台（黄金黄昏）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S17_一楼品牌展厅与贴膜超跑转台_SOLIDA迎宾大堂.png" data-title="1F 迎宾大堂｜SOLIDA-1 银白品牌展厅 · 金属汽车膜旗舰展车转台与观光电梯厅">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：1F 迎宾大堂｜SOLIDA-1 银白品牌展厅 · 金属汽车膜旗舰展车转台与观光电梯厅">
-    <img src="02_solida_blockbusters/S17_一楼品牌展厅与贴膜超跑转台_SOLIDA迎宾大堂.png" alt="1F 迎宾大堂｜SOLIDA-1 银白品牌展厅 · 金属汽车膜旗舰展车转台与观光电梯厅" loading="lazy" />
-    <span class="idx">#17</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>1F 迎宾大堂｜SOLIDA-1 银白品牌展厅 · 金属汽车膜旗舰展车转台与观光电梯厅</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
-<article class="card" data-cat="solida" data-src="02_solida_blockbusters/S18_六层SOLIDA乐高模块化全厂透视剖面图_总览.png" data-title="全厂乐高架构｜1F–6F SOLIDA-1 模块化空间剖面全景图（立库+涂布+流延+配液+花园）">
-  <button type="button" class="img-wrap" onclick="openBox(this.parentElement)" aria-label="查看大图：全厂乐高架构｜1F–6F SOLIDA-1 模块化空间剖面全景图（立库+涂布+流延+配液+花园）">
-    <img src="02_solida_blockbusters/S18_六层SOLIDA乐高模块化全厂透视剖面图_总览.png" alt="全厂乐高架构｜1F–6F SOLIDA-1 模块化空间剖面全景图（立库+涂布+流延+配液+花园）" loading="lazy" />
-    <span class="idx">#18</span>
-    <span class="cat">SOLIDA 极净车间与办公</span>
-  </button>
-  <div class="meta">
-    <h3>全厂乐高架构｜1F–6F SOLIDA-1 模块化空间剖面全景图（立库+涂布+流延+配液+花园）</h3>
-    <div class="sub">
-      <span>1:1 CAD光追底图 · SOLIDA-1 银白极净</span>
-      <span class="qc">高清实景</span>
-    </div>
-  </div>
-</article>
+</section>
 </main>
-<div id="lightbox" onclick="if(event.target===this) closeBox()">
-  <img id="lb-img" src="" alt="" />
-  <div id="lb-bar">
-    <span id="lb-title"></span>
-    <a id="lb-open" href="#" target="_blank">打开高清原图</a>
-    <a id="lb-dl" href="#" download>下载原图 PNG</a>
-    <button type="button" onclick="closeBox()">关闭 (Esc)</button>
-  </div>
+<footer><span>睿创新厂规划展示　·　影片与图像为三维预演及效果示意</span><a href="#film">回到影片 ↑</a></footer>
 </div>
-<script>
-  function filterCat(cat, btn) {
-    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.card').forEach(c => {
-      c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
-    });
-  }
-  function openBox(card) {
-    document.getElementById('lb-img').src = card.dataset.src;
-    document.getElementById('lb-title').textContent = card.dataset.title;
-    document.getElementById('lb-open').href = card.dataset.src;
-    document.getElementById('lb-dl').href = card.dataset.src;
-    document.getElementById('lightbox').classList.add('open');
-  }
-  function closeBox() { document.getElementById('lightbox').classList.remove('open'); }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); });
-</script>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="tools"><span id="index"></span><button id="close" aria-label="关闭大图" autofocus><svg><use href="#cross"/></svg></button></div>
+  <div class="slide"><img alt="" id="image"><button id="prev" aria-label="上一张"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button></div>
+  <div class="info"><div><h2 id="caption"></h2><small id="description"></small></div><div class="links"><a id="open" target="_blank" rel="noopener">查看原图 ↗</a><a id="download" download><svg><use href="#save"/></svg> 下载原图</a></div></div>
+</dialog>
 </body>
 </html>
